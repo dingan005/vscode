@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spacing Properties Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      .box {
+        width: 380px;
+        padding: 10px;
+        background: #e20a0a;
+        border: 3px solid #13b042;
+        border-radius: 6px;
+        margin-bottom: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>letter-spacing, word-spacing & white-space Examples</h1>
+
+    <!-- Letter Spacing -->
+    <h2>1. letter-spacing</h2>
+
+    <div class="box" style="letter-spacing: 3px">
+      This text uses letter-spacing: 3px;
+    </div>
+
+    <div class="box" style="letter-spacing: 8px">
+      This text uses letter-spacing: 8px;
+    </div>
+
+    <!-- Word Spacing -->
+    <h2>2. word-spacing</h2>
+    <div class="box" style="word-spacing: 10px">
+      This text uses word-spacing: 10px between words.
+    </div>
+
+    <div class="box" style="word-spacing: 20px">
+      This text uses word-spacing: 20px between words.
+    </div>
+
+    <!-- White Space -->
+    <h2>3. white-space</h2>
+
+    <p>
+      <code>white-space</code> decides how the browser handles spaces and line
+      breaks.
+    </p>
+
+    <div class="box" style="white-space: normal">
+      white-space: normal; Extra spaces are ignored. Line breaks wrap normally.
+    </div>
+
+    <div class="box" style="white-space: nowrap">
+      white-space: nowrap; This text will stay on a single line and will not
+      wrap even if the box is small.
+    </div>
+
+    <div class="box" style="white-space: pre">
+      white-space: pre; This preserves all spaces and line breaks exactly as
+      typed.
+    </div>
+
+    <div class="box" style="white-space: pre-wrap">
+      white-space: pre-wrap; Keeps spaces and line breaks, but wraps text when
+      needed.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>border-style</title>
+    <style>
+      .row {
+        display: flex;
+        gap: 12px;
+        padding: 12px;
+      }
+      .item {
+        padding: 14px;
+        border-width: 3px;
+      }
+      .solid {
+        border-style: solid;
+        border-color: #444;
+      }
+      .dashed {
+        border-style: dashed;
+        border-color: #c55;
+      }
+      .dotted {
+        border-style: dotted;
+        border-color: #2a9;
+      }
+      .double {
+        border-style: double;
+        border-color: #b36;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>border-style</h2>
+
+    <div class="row">
+      <div class="item solid">solid</div>
+      <div class="item dashed">dashed</div>
+      <div class="item dotted">dotted</div>
+      <div class="item double">double</div>
+    </div>
+  </body>
+</html>

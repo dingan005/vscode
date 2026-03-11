@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text Shadow Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-top: 40px;
+      }
+
+      .example {
+        font-size: 32px;
+        margin-bottom: 30px;
+        padding: 10px 0;
+      }
+
+      /* Simple black shadow */
+      .simple-shadow {
+        text-shadow: 2px 2px 4px black;
+
+        /* x-offset | y-offset | blur-radius | color */
+      }
+
+      /* Colored glowing shadow */
+      .glow {
+        color: #fff;
+        background: #222;
+        padding: 10px;
+        text-shadow: 0 0 10px #ff00ff;
+        /* x-offset | y-offset | blur-radius | color */
+      }
+
+      /* Multiple shadows */
+      .multi-shadow {
+        text-shadow:
+          2px 2px 3px red,
+          -2px -2px 3px blue;
+        /* x-offset | y-offset | blur-radius | color */
+      }
+
+      /* Soft shadow */
+      .soft {
+        text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+        /* x-offset | y-offset | blur-radius | color */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>text-shadow Examples</h1>
+
+    <p>The <code>text-shadow</code> property adds shadow effects to text.</p>
+
+    <h2>1. Simple Shadow</h2>
+
+    <div class="example simple-shadow">Simple Text Shadow</div>
+
+    <h2>2. Glow Effect</h2>
+
+    <div class="example glow">Glowing Text</div>
+
+    <h2>3. Multiple Shadows</h2>
+
+    <div class="example multi-shadow">Multiple Color Shadows</div>
+
+    <h2>4. Soft Blurred Shadow</h2>
+
+    <div class="example soft">Soft Shadow Effect</div>
+  </body>
+</html>
+

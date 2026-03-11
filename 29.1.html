@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Transform Demo</title>
+
+<style>
+
+body{
+  font-family: Arial;
+  padding:40px;
+}
+
+/* common box style */
+.box{
+  width:200px;
+  height:100px;
+  background:yellow;
+  border:2px solid black;
+  margin:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+}
+
+/* 1️⃣ Scale Example */
+.scale{
+  transform: scale(1.5);
+}
+
+/* 2️⃣ Skew Example */
+.skew{
+  transform: skew(20deg);
+}
+
+/* 3️⃣ Skew Direction */
+.skewx{
+  transform: skewX(20deg);
+}
+
+.skewy{
+  transform: skewY(20deg);
+}
+
+/* 4️⃣ Combined Transform */
+.combo{
+  transform: rotate(10deg) scale(1.2) skew(10deg);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>1 Scale Example</h2>
+<div class="box scale">Scale 1.5</div>
+
+<h2>2 Skew Example</h2>
+<div class="box skew">Skew 20deg</div>
+
+<h2>3 Skew Direction</h2>
+<div class="box skewx">Skew X</div>
+<div class="box skewy">Skew Y</div>
+
+<h2>4 Combined Transform</h2>
+<div class="box combo">Rotate + Scale + Skew</div>
+
+</body>
+</html>
+
+
+
+<!-- scale()
+
+scale(1)   → normal size
+scale(1.5) → bigger
+scale(0.5) → smaller -->
+
+
+<!-- skew()
+
+skew(20deg) → element tilts
+
+skewX()
+
+tilts left / right
+
+skewY()
+
+tilts top / bottom -->
+
+
+
+<!-- 
+
+combined transform
+
+rotate + scale + skew together -->

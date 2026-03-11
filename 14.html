@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>object-position clean demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+      }
+
+      .grid {
+        display: flex;
+        gap: 20px;
+      }
+
+      .card {
+        width: 260px;
+      }
+
+      .frame {
+        width: 260px;
+        height: 150px;
+        border: 2px solid red;
+        overflow: hidden;
+      }
+
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* object-position variants */
+      .center img {
+        object-position: center;
+      }
+
+      .left-top img {
+        object-position: left top;
+      }
+
+      .right-bottom img {
+        object-position: right bottom;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>object-position</h2>
+    <strong>object-position</strong> controls which part of the image is visible
+    when the image is cropped (e.g. center, left top, right bottom).
+
+    <div class="grid">
+      <div class="card center">
+        <div class="frame">
+          <img src="1.jpg" alt="" />
+        </div>
+        <p><b>center</b> — shows the center of the image.</p>
+      </div>
+
+      <div class="card left-top">
+        <div class="frame">
+          <img src="2.jpg" alt="" />
+        </div>
+        <p><b>left top</b> — shows the top-left area of the image.</p>
+      </div>
+
+      <div class="card right-bottom">
+        <div class="frame">
+          <img src="3.jpg" alt="" />
+        </div>
+        <p><b>right bottom</b> — shows the bottom-right area of the image.</p>
+      </div>
+    </div>
+  </body>
+</html>

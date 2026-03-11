@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Transform & Transition — Demo</title>
+    <style>
+      :root {
+        --card-w: 220px;
+        --card-h: 120px;
+        --accent: #0b76ff;
+        --muted: #666;
+      }
+
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        padding: 20px;
+        color: #111;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 0 0 18px;
+      }
+
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        margin-top: 14px;
+      }
+
+      figure.card {
+        width: 260px;
+        background: #fff;
+        border-radius: 8px;
+        padding: 12px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        margin: 0;
+      }
+
+      .frame {
+        width: var(--card-w);
+        height: var(--card-h);
+        border: 2px dashed rgba(0, 0, 0, 0.08);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #fff, #fafcff);
+        margin: 8px 0;
+      }
+
+      /* base demo box */
+      .box {
+        width: 80px;
+        height: 60px;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-weight: 600;
+        /* important: enable smooth transitions for transform */
+        transition:
+          transform 600ms ease,
+          width 600ms ease,
+          height 600ms ease;
+        will-change: transform; /* hint to browser for performance */
+      }
+
+      /* --------- TRANSFORM EXAMPLES --------- */
+
+      /* translate */
+      .translate-demo .box {
+        transform: translate(0, 0);
+      }
+      .translate-demo .box:hover {
+        transform: translate(40px, 20px);
+      }
+
+      /* rotate */
+      .rotate-demo .box {
+        transform: rotate(0deg);
+      }
+      .rotate-demo .box:hover {
+        transform: rotate(20deg);
+      }
+
+      /* scale */
+      .scale-demo .box {
+        transform: scale(1);
+      }
+      .scale-demo .box:hover {
+        transform: scale(1.6);
+      }
+
+      /* skew */
+      .skew-demo .box {
+        transform: skew(0deg, 0deg);
+      }
+      .skew-demo .box:hover {
+        transform: skew(10deg, 6deg);
+      }
+
+      /* transform-origin demo */
+      .origin-demo .box {
+        transform-origin: left center;
+        transform: rotate(0deg);
+      }
+      .origin-demo .box:hover {
+        transform: rotate(30deg);
+      }
+
+      /* compound transform */
+      .compound-demo .box {
+        transform: translateZ(0);
+      }
+      .compound-demo .box:hover {
+        transform: translateX(30px) rotate(20deg) scale(1.1);
+      }
+
+      /* --------- TRANSITION TIMING / DELAY EXAMPLES --------- */
+
+      .timing-demo .box {
+        transition: transform 1200ms linear;
+      }
+      .timing-demo .box:hover {
+        transform: translateX(70px);
+      }
+
+      .delay-demo .box {
+        transition: transform 800ms ease 400ms;
+      }
+      .delay-demo .box:hover {
+        transform: translateY(-40px);
+      }
+
+      .multi-demo .box {
+        transition:
+          width 700ms ease,
+          height 700ms ease,
+          transform 700ms ease;
+      }
+      .multi-demo .box:hover {
+        transform: rotate(180deg);
+        width: 120px;
+        height: 90px;
+      }
+
+      /* accessibility: respect reduced motion preference */
+      @media (prefers-reduced-motion: reduce) {
+        .box {
+          transition: none !important;
+        }
+      }
+
+      figcaption {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .label {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      /* small responsive tweak */
+      @media (max-width: 520px) {
+        .grid {
+          gap: 12px;
+        }
+        figure.card {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Transform & Transition</h1>
+    <p class="lead">
+      Hover each card to see the effect. <strong>Transform</strong> changes
+      shape/position; <strong>transition</strong> animates the change.
+    </p>
+
+    <div class="grid">
+      <!-- TRANSLATE -->
+      <figure class="card translate-demo">
+        <div class="label">translate(x, y)</div>
+        <div class="frame"><div class="box">move</div></div>
+        <figcaption>
+          Moves the element along X and Y axes. Hover to move right & down.
+        </figcaption>
+      </figure>
+
+      <!-- ROTATE -->
+      <figure class="card rotate-demo">
+        <div class="label">rotate(angle)</div>
+        <div class="frame"><div class="box">rot</div></div>
+        <figcaption>
+          Rotates clockwise/counterclockwise. Hover to rotate 20°.
+        </figcaption>
+      </figure>
+
+      <!-- SCALE -->
+      <figure class="card scale-demo">
+        <div class="label">scale(f)</div>
+        <div class="frame"><div class="box">zoom</div></div>
+        <figcaption>Scales size. Hover to enlarge (scale &gt;1).</figcaption>
+      </figure>
+
+      <!-- SKEW -->
+      <figure class="card skew-demo">
+        <div class="label">skew(x, y)</div>
+        <div class="frame"><div class="box">skew</div></div>
+        <figcaption>
+          Shears the box on X/Y axes. Good for stylized effects.
+        </figcaption>
+      </figure>
+
+      <!-- TRANSFORM-ORIGIN -->
+      <figure class="card origin-demo">
+        <div class="label">transform-origin</div>
+        <div class="frame"><div class="box">origin</div></div>
+        <figcaption>
+          Changes rotation pivot. This demo uses left center pivot.
+        </figcaption>
+      </figure>
+
+      <!-- COMPOUND -->
+      <figure class="card compound-demo">
+        <div class="label">compound transform</div>
+        <div class="frame"><div class="box">combo</div></div>
+        <figcaption>
+          Combine translate/rotate/scale together for complex motion.
+        </figcaption>
+      </figure>
+
+      <!-- TIMING FUNCTION -->
+      <figure class="card timing-demo">
+        <div class="label">transition-timing-function</div>
+        <div class="frame"><div class="box">linear</div></div>
+        <figcaption>Linear timing makes motion constant speed.</figcaption>
+      </figure>
+
+      <!-- DELAY -->
+      <figure class="card delay-demo">
+        <div class="label">transition-delay</div>
+        <div class="frame"><div class="box">delayed</div></div>
+        <figcaption>
+          Delay before the transition starts (400ms here).
+        </figcaption>
+      </figure>
+
+      <!-- MULTI-PROPERTY -->
+      <figure class="card multi-demo">
+        <div class="label">multi-property transition</div>
+        <div class="frame"><div class="box">multi</div></div>
+        <figcaption>Transition width/height and transform together.</figcaption>
+      </figure>
+    </div>
+
+    <section style="margin-top: 14px; max-width: 820px">
+      <h2 style="font-size: 16px; margin-bottom: 6px">Quick exercises</h2>
+      <ul style="color: var(--muted); font-size: 14px">
+        <li>
+          Change <code>rotate(20deg)</code> to <code>rotate(-45deg)</code> and
+          observe direction.
+        </li>
+        <li>
+          Replace <code>translate(40px,20px)</code> with
+          <code>translateX(120px)</code>. Compare.
+        </li>
+        <li>
+          Create an animated menu icon that transforms into an X using
+          <code>transform</code> and <code>transition</code>.
+        </li>
+        <li>
+          Try animating <code>left</code> instead of <code>transform</code> and
+          compare performance (inspect FPS).
+        </li>
+      </ul>
+    </section>
+  </body>
+</html>

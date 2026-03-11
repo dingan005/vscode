@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>border-radius</title>
+    <style>
+      .card {
+        width: 180px;
+        padding: 16px;
+        border: 2px solid #333;
+        margin: 12px;
+        display: inline-block;
+      }
+      .small {
+        border-radius: 6px;
+      }
+      .medium {
+        border-radius: 16px;
+      }
+      .round {
+        border-radius: 50%;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>border-radius</h2>
+
+    <div class="card small">6px</div>
+    <div class="card medium">16px</div>
+
+    <div
+      class="card round"
+      style="
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      circle
+    </div>
+  </body>
+</html>

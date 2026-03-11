@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>max-height</title>
+    <style>
+      .outer {
+        width: 300px;
+        border: 3px solid #fa8787;
+        padding: 6px;
+      }
+      .content {
+        max-height: 80px;
+        overflow: auto;
+        background: #017df9;
+      }
+    </style>
+  </head>
+  <body>
+
+    <h2>max-height</h2>
+    <h2> flexible size with an upper limit</h2>
+
+    <div class="outer">
+
+      <div class="content">
+        <p>Line 1</p>
+        <p>Line 2</p>
+        <p>Line 3</p>
+        <p>Line 4</p>
+        <p>Line 5</p>
+        <p>Line 6</p>
+      </div>
+
+    </div>
+    <p>Once it hits 80px, it stops growing and shows a scrollbar because of overflow: auto.</p>
+    <p></p>The box can grow based on content but will not cross 80px.</p>
+    <p>Extra content becomes scrollable because of overflow: auto.</p>
+  </body>
+</html>

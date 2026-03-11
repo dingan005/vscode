@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>text-indent Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      p {
+        width: 400px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        background: #f5f5f5;
+        padding: 10px;
+        border-radius: 6px;
+      }
+
+      /* Examples */
+      .indent-30 {
+        text-indent: 30px;
+      }
+
+      .indent-60 {
+        text-indent: 60px;
+      }
+
+      .indent-negative {
+        text-indent: -30px;
+        /* Negative indent */
+      }
+    </style>
+  </head>
+  <body>
+    <h1>text-indent Examples</h1>
+
+    <p>
+      <strong>text-indent</strong> controls the indentation of the *first line*
+      of a paragraph.
+    </p>
+
+    <h2>1. text-indent: 30px;</h2>
+
+    <p class="indent-30">
+      This is a paragraph using <code>text-indent: 30px;</code>. The first line
+      is pushed inward by 30 pixels. This is commonly used for book-style
+      paragraph formatting.
+    </p>
+
+    <h2>2. text-indent: 60px;</h2>
+
+    <p class="indent-60">
+      This paragraph uses <code>text-indent: 60px;</code>. A larger indent
+      pushes the first line further inside. The rest of the lines remain aligned
+      normally.
+    </p>
+
+    <h2>3. text-indent: -30px; (Negative Indent)</h2>
+
+    <p class="indent-negative">
+      Negative indents pull the first line outward to the left. This is
+      sometimes used in lists or special design layouts.
+    </p>
+  </body>
+</html>

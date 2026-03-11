@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>text-overflow Demo</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      .box {
+        width: 250px;
+        border: 3px solid #c10c0c;
+        background: #8baced;
+        padding: 10px;
+        margin-bottom: 30px;
+        border-radius: 6px;
+      }
+
+      /* Required conditions for text-overflow */
+      .truncate {
+        white-space: nowrap; /* Prevents text from wrapping to the next line */
+        overflow: hidden; /* Hides any text that goes beyond the box width */
+      }
+
+      /* clip example */
+      .clip {
+        text-overflow: clip;
+      }
+
+      /* ellipsis example */
+      .ellipsis {
+        text-overflow: ellipsis; /* Adds an ellipsis (...) when text overflows */
+      }
+
+      /* Multi-line text ellipsis using line-clamp */
+      .multiline {
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* number of lines */
+        line-clamp: 2; /* standard property for compatibility */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>text-overflow Examples</h1>
+    <p>
+      The <code>text-overflow</code> property decides how cut-off (overflowing)
+      text is displayed.
+    </p>
+
+    <h2>1. text-overflow: clip</h2>
+    <div class="box truncate clip">
+      This is a long sentence that will be clipped at the end without any
+      symbols.
+    </div>
+
+    <h2>2. text-overflow: ellipsis</h2>
+    <div class="box truncate ellipsis">
+      This is a long sentence that will show an ellipsis at the end when
+      overflow happens.
+    </div>
+
+    <h2>3. Multi-line text ellipsis (2 lines)</h2>
+    <div class="box multiline">
+      This is a long text block that shows how multi-line text ellipsis works.
+      Only two lines will be shown, and the rest will be hidden automatically.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>text-overflow Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      .box {
+        width: 250px;
+        border: 1px solid #ccc;
+        padding: 8px;
+        margin-bottom: 30px;
+        background: #f7f7f7;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+
+      /* Required for text-overflow to work */
+      .truncate {
+        white-space: nowrap;
+        overflow: hidden;
+      }
+
+      /* clip = cuts text sharply */
+      .clip {
+        text-overflow: clip;
+      }
+
+      /* ellipsis = adds … */
+      .ellipsis {
+        text-overflow: ellipsis;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>text-overflow Examples</h1>
+
+    <p>
+      <code>text-overflow</code> decides what to do with text that doesn't fit
+      in a box.
+    </p>
+
+    <h2>1. text-overflow: clip;</h2>
+
+    <div class="box truncate clip">
+      This is a very long text that will be clipped at the edge of the box
+      without showing anything.
+    </div>
+
+    <h2>2. text-overflow: ellipsis;</h2>
+
+    <div class="box truncate ellipsis">
+      This is a very long text that will show an ellipsis when it overflows the
+      box.
+    </div>
+
+    <h2>3. Without text-overflow (to compare)</h2>
+
+    <div class="box" style="white-space: nowrap; overflow: hidden">
+      This long text overflows the box but has no clip or ellipsis effect.
+    </div>
+  </body>
+</html>
